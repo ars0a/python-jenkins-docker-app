@@ -38,13 +38,13 @@ pipeline {
         stage('Docker Tag & Push') {
             steps {
                 dir('4-python-jenkins-docker-app') {
-                    withCredentials([usernamePassword(credentialsId: 'theshubhamgour',
+                    withCredentials([usernamePassword(credentialsId: 'adityarajsingh',
                                                       passwordVariable: 'DockerhubPassword',
                                                       usernameVariable: 'DockerhubUserName')]) {
                         sh '''
                             echo "$DockerhubPassword" | docker login -u "$DockerhubUserName" --password-stdin
-                            docker tag python-app:latest theshubhamgour/python-app:latest
-                            docker push theshubhamgour/python-app:latest
+                            docker tag python-app:latest adityarajsingh/python-app:latest
+                            docker push adityarajsingh/python-app:latest
                         '''
                     }
                 }

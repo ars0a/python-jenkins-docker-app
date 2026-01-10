@@ -113,7 +113,7 @@ pipeline {
     agent any
     environment {
         DOCKERHUB_CREDENTIALS = credentials('dockerhub-creds') // Jenkins credential ID
-        DOCKER_IMAGE = "theshubhamgour/python-jenkins-docker"
+        DOCKER_IMAGE = "adityarajsingh/python-jenkins-docker"
     }
     stages {
         stage('Build') {
